@@ -3,4 +3,5 @@ Allow: /
 Allow: /ads.txt
 Allow: /confidentialite.html
 Disallow: /*?*
+Disallow: /cdn‑cgi/
 Sitemap: https://outilsen.com/sitemap.xml
