@@ -1,87 +1,730 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Outils Sénégal | Calculateurs gratuits pour commerçants et étudiants</title>
-  <!--<meta name="description" content="Calculateur TVA Sénégal, note BFEM, convertisseur d'unités, générateur QR code, calcul de crédit, outils de texte. Tout fonctionne dans votre navigateur, sans envoi de données.">-->
-<meta name="keywords" content="calculateur tva senegal, calcul note bfem, convertisseur xof, qr code senegal">
-<script src="https://cdn.tailwindcss.com"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Outilsen — Outils gratuits en ligne pour le Sénégal : BFEM, TVA, FCFA</title>
+  <meta name="description" content="Outilsen réunit des calculateurs gratuits pour le Sénégal : simulateur de moyenne BFEM, TVA en FCFA, conversion d’unités, crédit, QR code et outils texte.">
+  <meta name="keywords" content="outils en ligne Sénégal, simulateur BFEM, calculateur TVA Sénégal, convertisseur FCFA, générateur QR code, outils texte gratuits">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://outilsen.com/">
+  <link rel="alternate" hreflang="fr-sn" href="https://outilsen.com/">
+  <link rel="alternate" hreflang="x-default" href="https://outilsen.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_SN">
+  <meta property="og:site_name" content="Outilsen">
+  <meta property="og:title" content="Outilsen — Outils gratuits en ligne pour le Sénégal">
+  <meta property="og:description" content="Simulateur BFEM, calculateur TVA FCFA, convertisseurs et outils pratiques, sans inscription.">
+  <meta property="og:url" content="https://outilsen.com/">
+  <meta name="theme-color" content="#0f4c81">
+  <style>
+    :root {
+      --blue: #0f4c81;
+      --blue-dark: #0a355c;
+      --blue-light: #e8f0fe;
+      --orange: #ff9f1c;
+      --green: #15803d;
+      --text: #1f2937;
+      --muted: #5b6776;
+      --line: #e2e8f0;
+      --bg: #f6f8fb;
+      --white: #ffffff;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(15, 76, 129, 0.08);
+    }
 
-<style>
-body {font-family: 'Roboto', sans-serif;}
-.pub {border:1px dashed #ccc; padding:10px; text-align:center; color:#666; margin:1rem 0;}
-</style>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="canonical" href="https://outilsen.com/" />
-<link rel="alternate" hreflang="fr-sn" href="https://outilsen.com/" />
-<link rel="alternate" hreflang="x-default" href="https://outilsen.com/" />
-<meta name="description" content="Outilsen : outils gratuits en ligne pour le Sénégal, simulateur BFEM, calculateur TVA, convertisseurs et outils texte sans inscription." />
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.65;
+    }
+    a { color: var(--blue); }
+    img { max-width: 100%; }
+    h1, h2, h3 { line-height: 1.25; color: #102a43; margin: 0 0 0.55rem; }
+    p { margin: 0 0 1rem; }
+    ul, ol { margin: 0 0 1rem; padding-left: 1.25rem; }
+    li { margin-bottom: 0.45rem; }
 
+    .wrap { width: min(1080px, 100%); margin: 0 auto; padding: 0 18px; }
+    .narrow { width: min(820px, 100%); margin: 0 auto; }
+    .section { padding: 48px 0; }
+    .section-tight { padding: 24px 0 0; }
+    .section.alt { background: var(--white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 10px;
+      color: var(--blue);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255,255,255,0.96);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(8px);
+    }
+    .header-inner {
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      color: var(--blue);
+      font-size: 1.25rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .brand span { color: var(--orange); }
+    .site-header nav { display: flex; flex-wrap: wrap; gap: 14px; }
+    .site-header nav a {
+      color: #334155;
+      text-decoration: none;
+      font-size: 0.94rem;
+      font-weight: 600;
+    }
+    .site-header nav a:hover { color: var(--blue); }
+
+    .hero {
+      color: #fff;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(255,159,28,0.22), transparent 28%),
+        linear-gradient(135deg, var(--blue-dark), var(--blue) 62%, #1769aa);
+      padding: 56px 0 50px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.75fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .hero h1 {
+      color: #fff;
+      font-size: clamp(1.85rem, 4vw, 3rem);
+      margin-bottom: 16px;
+    }
+    .hero .lead {
+      font-size: 1.08rem;
+      color: rgba(255,255,255,0.92);
+      max-width: 720px;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 20px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--orange); color: #1f2937; box-shadow: 0 8px 20px rgba(255,159,28,0.25); }
+    .btn-secondary { background: rgba(255,255,255,0.12); color: #fff; border-color: rgba(255,255,255,0.42); }
+    .btn-light { background: #fff; color: var(--blue); white-space: nowrap; }
+    .hero-points {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      padding: 0;
+      list-style: none;
+      color: rgba(255,255,255,0.9);
+      font-size: 0.93rem;
+    }
+    .hero-points li::before { content: "✓ "; color: #8ef0b0; font-weight: 800; }
+
+    .hero-card {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.24);
+      border-radius: var(--radius);
+      padding: 20px;
+      backdrop-filter: blur(6px);
+    }
+    .hero-card h2 { color: #fff; font-size: 1.1rem; }
+    .hero-card a {
+      display: block;
+      padding: 11px 12px;
+      margin-top: 8px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.94);
+      color: var(--blue-dark);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .hero-card a:hover { background: #fff; }
+
+    .feature {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      background: var(--blue);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 24px;
+      text-decoration: none;
+      box-shadow: var(--shadow);
+    }
+    .feature h2 { color: #fff; font-size: 1.35rem; }
+    .feature p { color: rgba(255,255,255,0.88); margin-bottom: 0; }
+    .feature-kicker {
+      color: #ffd89b !important;
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+
+    .section-head { max-width: 760px; margin-bottom: 26px; }
+    .section-head h2 { font-size: clamp(1.55rem, 3vw, 2.1rem); }
+    .section-head p { color: var(--muted); font-size: 1.03rem; }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 16px;
+    }
+    .tool-card {
+      display: block;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .tool-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+      border-color: #b9d2ee;
+    }
+    .tag {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--blue-light);
+      color: var(--blue);
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+    .tool-card h3 { color: var(--blue); font-size: 1.08rem; margin-bottom: 8px; }
+    .tool-card p { color: var(--muted); font-size: 0.94rem; margin-bottom: 0; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 30px;
+      align-items: start;
+    }
+    .info-card, .prose-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 4px 16px rgba(15, 76, 129, 0.05);
+    }
+    .check-list { padding-left: 0; list-style: none; }
+    .check-list li { padding-left: 28px; position: relative; }
+    .check-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #dcfce7;
+      color: var(--green);
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 900;
+      line-height: 20px;
+    }
+    .disclaimer {
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      color: #7c2d12;
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-size: 0.9rem;
+      margin: 16px 0 0;
+    }
+    .text-link { display: inline-block; margin-top: 12px; font-weight: 700; }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      counter-reset: step;
+    }
+    .step {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      position: relative;
+    }
+    .step::before {
+      counter-increment: step;
+      content: counter(step);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: #fff;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .step h3 { font-size: 1.02rem; }
+    .step p { color: var(--muted); font-size: 0.94rem; margin: 0; }
+
+    .prose h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin-top: 0; }
+    .prose h3 { margin-top: 24px; color: var(--blue); }
+    .prose p, .prose li { color: #374151; }
+
+    .faq-item {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 0 18px;
+      margin-bottom: 12px;
+    }
+    .faq-item summary {
+      cursor: pointer;
+      padding: 16px 0;
+      font-weight: 800;
+      color: #102a43;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { content: "+"; color: var(--blue); font-size: 1.35rem; line-height: 1; }
+    .faq-item[open] summary::after { content: "−"; }
+    .faq-item p { padding-bottom: 16px; margin: 0; color: var(--muted); }
+
+    .site-footer {
+      background: #08243d;
+      color: #cbd5e1;
+      padding: 38px 0 22px;
+      margin-top: 20px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 26px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .site-footer strong { color: #fff; font-size: 1.1rem; }
+    .site-footer p { font-size: 0.93rem; }
+    .site-footer nav { display: flex; flex-direction: column; gap: 8px; }
+    .site-footer a { color: #cbd5e1; text-decoration: none; font-size: 0.94rem; }
+    .site-footer a:hover { color: #fff; text-decoration: underline; }
+    .footer-bottom { padding-top: 18px; font-size: 0.86rem; color: #94a3b8; }
+
+    @media (max-width: 860px) {
+      .hero-grid, .two-col, .footer-grid { grid-template-columns: 1fr; }
+      .hero { padding: 42px 0; }
+      .site-header nav { display: none; }
+      .feature { flex-direction: column; align-items: flex-start; }
+      .section { padding: 38px 0; }
+    }
+    @media (max-width: 480px) {
+      .wrap { padding: 0 14px; }
+      .btn { width: 100%; }
+      .cta-row { flex-direction: column; }
+      .tool-card, .info-card, .prose-card { padding: 18px; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "Outilsen",
+        "url": "https://outilsen.com/",
+        "inLanguage": "fr-SN",
+        "description": "Outils gratuits en ligne pour le Sénégal : simulateur BFEM, calculateur TVA, convertisseurs et outils texte."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Les outils d’Outilsen sont-ils gratuits ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Oui, les calculateurs et ressources présentés sur Outilsen sont gratuits et ne nécessitent pas de création de compte. Le site est notamment financé par la publicité."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Le simulateur de moyenne BFEM est-il officiel ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Non. Le simulateur BFEM est un outil d’estimation indicative. Les résultats officiels sont publiés par les autorités sénégalaises compétentes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Les calculs sont-ils envoyés sur un serveur ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Les calculs des outils sont effectués directement dans votre navigateur. Les formulaires de calcul ne sont pas envoyés à un serveur pour être traités. La navigation peut toutefois utiliser des cookies publicitaires, comme indiqué dans la politique de confidentialité."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Le site fonctionne-t-il sur un téléphone mobile au Sénégal ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Oui. Les pages sont conçues pour les écrans mobiles et les connexions réseau courantes au Sénégal. Elles utilisent des ressources légères et des mises en page adaptatives."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Puis-je utiliser le calculateur TVA pour une déclaration officielle ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Le calculateur TVA est un outil de simulation. Pour une déclaration fiscale officielle, vérifiez toujours le taux et les règles applicables auprès de l’administration fiscale ou de votre comptable."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Faut-il télécharger une application ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Non, aucun téléchargement d’application n’est nécessaire. Les outils s’utilisent directement depuis le navigateur web sur téléphone, tablette ou ordinateur."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 
-
-<body class="bg-gray-50 text-gray-800">
-<div class="max-w-4xl mx-auto p-4">
-  <header class="text-center py-6">
-    <h1 class="text-2xl md:text-3xl font-bold text-blue-700">Outils Sénégal</h1>
-    <p class="mt-2 text-gray-600">Outils gratuits, fonctionnent hors ligne dans votre navigateur</p>
-    <p class="text-sm text-green-700 mt-1">Aucune donnée n'est envoyée à nos serveurs</p>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="https://outilsen.com/">Outilsen<span>.com</span></a>
+      <nav aria-label="Navigation principale">
+        <a href="#outils">Outils</a>
+        <a href="#bfem">BFEM</a>
+        <a href="#commercants">Commerçants</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
   </header>
 
-  <!-- 广告位 首页上方 预留 -->
-  <!--<div class="pub">
-    <span class="text-sm">Publicité</span>
-  </div>
--->
-<!-- Publicité / Bannière → lien vers bfem-gratuit.html -->
-<a href="bfem-gratuit.html" style="text-decoration:none; display:block;">
-<div class="" style="background:#0f4c81; color:white; padding:20px; border-radius:10px; text-align:center; margin:24px 0; cursor:pointer;">
-    <h3 style="margin-bottom:8px;">📘 Fiches Gratuites Maths BFEM</h3>
-    <p style="margin-bottom:0;">Mindmaps interactifs + exercices corrigés à télécharger gratuitement</p>
-    <span style="display:inline-block; margin-top:10px; background:#ff9f1c; color:#111; padding:8px 14px; border-radius:6px; font-weight:bold;">Accéder aux fiches gratuites</span>
-</div>
-</a>
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Outils gratuits · Sénégal · Mobile</p>
+          <h1>Des outils simples pour réviser le BFEM et gérer le quotidien au Sénégal</h1>
+          <p class="lead">
+            Outilsen réunit des calculateurs pratiques pour les élèves, les parents, les commerçants et les particuliers :
+            simulateur de moyenne BFEM, calculateur TVA en FCFA, conversion d’unités, simulation de crédit,
+            générateur de QR code et outils de texte. Aucune inscription n’est nécessaire.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="bfem-note.html">Simuler ma moyenne BFEM</a>
+            <a class="btn btn-secondary" href="tva.html">Calculer la TVA</a>
+          </div>
+          <ul class="hero-points">
+            <li>Gratuit et sans compte</li>
+            <li>Adapté au contexte sénégalais</li>
+            <li>Utilisable sur mobile</li>
+            <li>Calculs locaux dans le navigateur</li>
+          </ul>
+        </div>
 
-  <main class="grid grid-cols-1 md:grid-cols-2 gap-4 my-8">
-    <a href="tva.html" class="block bg-white p-5 rounded-lg shadow hover:shadow-md transition">
-      <h2 class="font-bold text-lg text-blue-600">Calculateur TVA Sénégal</h2>
-      <p class="text-sm text-gray-500 mt-1">Calcul HT, TTC, TVA sur biens et services au Sénégal</p>
-    </a>
-    <a href="bfem-note.html" class="block bg-white p-5 rounded-lg shadow hover:shadow-md transition">
-      <h2 class="font-bold text-lg text-blue-600">Calculateur Note BFEM</h2>
-      <p class="text-sm text-gray-500 mt-1">Calcul des moyennes et notes pour l'examen BFEM</p>
-    </a>
-    <a href="conversion.html" class="block bg-white p-5 rounded-lg shadow hover:shadow-md transition">
-      <h2 class="font-bold text-lg text-blue-600">Convertisseur d'unités</h2>
-      <p class="text-sm text-gray-500 mt-1">Longueur, poids, volume, devises XOF</p>
-    </a>
-    <a href="credit.html" class="block bg-white p-5 rounded-lg shadow hover:shadow-md transition">
-      <h2 class="font-bold text-lg text-blue-600">Calcul Crédit / Mensualité</h2>
-      <p class="text-sm text-gray-500 mt-1">Simulation de remboursement pour petits commerçants</p>
-    </a>
-    <a href="qrcode.html" class="block bg-white p-5 rounded-lg shadow hover:shadow-md transition">
-      <h2 class="font-bold text-lg text-blue-600">Générateur QR Code</h2>
-      <p class="text-sm text-gray-500 mt-1">QR pour contact, boutique, lien WhatsApp</p>
-    </a>
-    <a href="texte.html" class="block bg-white p-5 rounded-lg shadow hover:shadow-md transition">
-      <h2 class="font-bold text-lg text-blue-600">Outils de texte</h2>
-      <p class="text-sm text-gray-500 mt-1">Compter caractères, majuscules/minuscules, nettoyer espaces</p>
-    </a>
+        <aside class="hero-card" aria-label="Accès rapide">
+          <h2>Accès rapide</h2>
+          <a href="bfem-note.html">📊 Simulateur BFEM à coefficients modifiables</a>
+          <a href="bfem-gratuit.html">📘 Fiches gratuites de maths BFEM</a>
+          <a href="tva.html">🧾 Calculateur TVA HT / TTC</a>
+          <a href="conversion.html">🔄 Convertisseur unités et devises</a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="wrap">
+        <a class="feature" href="bfem-gratuit.html">
+          <div>
+            <p class="feature-kicker">Ressource gratuite pour les candidats</p>
+            <h2>Fiches de révision Maths BFEM</h2>
+            <p>Mindmaps interactifs, exercices corrigés et supports à télécharger pour préparer les épreuves plus sereinement.</p>
+          </div>
+          <span class="btn btn-light">Accéder aux fiches</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" id="outils">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Tous les outils</p>
+          <h2>Des calculateurs utiles, sans installation</h2>
+          <p>Chaque outil ouvre dans votre navigateur et fonctionne sur téléphone comme sur ordinateur. Choisissez simplement la tâche à réaliser.</p>
+        </div>
+
+        <div class="card-grid">
+          <a class="tool-card" href="tva.html">
+            <span class="tag">Commerçants</span>
+            <h3>Calculateur TVA Sénégal</h3>
+            <p>Calcule la TVA en FCFA, le prix HT et le prix TTC pour les ventes, prestations et petites activités.</p>
+          </a>
+
+          <a class="tool-card" href="bfem-note.html">
+            <span class="tag">Élèves BFEM</span>
+            <h3>Simulateur de moyenne BFEM</h3>
+            <p>Saisis tes notes et ajuste les coefficients de chaque matière pour estimer ta moyenne pondérée.</p>
+          </a>
+
+          <a class="tool-card" href="conversion.html">
+            <span class="tag">Conversion</span>
+            <h3>Convertisseur d’unités et devises</h3>
+            <p>Longueur, poids, volume et conversions XOF, EUR ou USD pour les besoins du quotidien.</p>
+          </a>
+
+          <a class="tool-card" href="credit.html">
+            <span class="tag">Financement</span>
+            <h3>Calcul de mensualité de crédit</h3>
+            <p>Estime une mensualité de remboursement pour un prêt personnel ou le financement d’une petite activité.</p>
+          </a>
+
+          <a class="tool-card" href="qrcode.html">
+            <span class="tag">Communication</span>
+            <h3>Générateur de QR code</h3>
+            <p>Crée un QR code pour un lien, un contact, une boutique, un document ou une conversation WhatsApp.</p>
+          </a>
+
+          <a class="tool-card" href="texte.html">
+            <span class="tag">Productivité</span>
+            <h3>Outils de texte</h3>
+            <p>Compte les caractères, transforme la casse, nettoie les espaces et prépare des messages plus clairs.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="bfem">
+      <div class="wrap two-col">
+        <div>
+          <p class="eyebrow">Élèves, parents et répétiteurs</p>
+          <h2>Prépare le BFEM avec une estimation claire de ta moyenne</h2>
+          <p>
+            Le simulateur BFEM d’Outilsen permet de saisir les notes des épreuves et du contrôle continu,
+            puis de modifier les coefficients selon la configuration utilisée. Il affiche une moyenne pondérée
+            et une indication de situation, sans remplacer les résultats officiels.
+          </p>
+          <ul class="check-list">
+            <li>Notes sur 20 pour chaque matière</li>
+            <li>Coefficients modifiables selon l’année et la filière</li>
+            <li>Calcul instantané de la somme des points pondérés</li>
+            <li>Interface simple, utilisable sur smartphone</li>
+          </ul>
+          <a class="btn btn-primary" href="bfem-note.html">Ouvrir le simulateur BFEM</a>
+          <a class="text-link" href="bfem-gratuit.html">Voir les fiches maths gratuites →</a>
+        </div>
+
+        <div class="info-card">
+          <h3>Comment utiliser le simulateur ?</h3>
+          <ol>
+            <li>Choisis les notes estimées ou obtenues pour chaque matière.</li>
+            <li>Vérifie ou ajuste les coefficients affichés.</li>
+            <li>Lance le calcul pour obtenir la moyenne et l’indication de passage.</li>
+          </ol>
+          <p class="disclaimer">
+            <strong>Important :</strong> cet outil fournit une estimation indicative uniquement.
+            Ce n’est pas un résultat officiel du ministère de l’Éducation nationale du Sénégal.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="commercants">
+      <div class="wrap two-col">
+        <div class="info-card">
+          <h3>Des outils pour les petites activités</h3>
+          <p>
+            Commerçants, vendeurs, artisans et entrepreneurs individuels peuvent utiliser Outilsen
+            pour vérifier un montant TVA, convertir des unités, simuler un crédit ou créer un QR code
+            pour partager un lien ou un contact.
+          </p>
+          <ul class="check-list">
+            <li>Calcul HT, TVA et TTC en FCFA</li>
+            <li>Simulation de mensualité avant un financement</li>
+            <li>QR code pour WhatsApp, boutique ou site web</li>
+            <li>Outils texte pour préparer factures et messages</li>
+          </ul>
+          <a class="btn btn-primary" href="tva.html">Commencer par le calcul TVA</a>
+        </div>
+
+        <div>
+          <p class="eyebrow">Usage quotidien</p>
+          <h2>Moins de calculs compliqués, plus de temps pour ton activité</h2>
+          <p>
+            Les outils sont volontairement simples : pas de formulaire long, pas de création de compte,
+            pas de téléchargement. Tu ouvres la page, saisis les chiffres et obtiens le résultat immédiatement.
+          </p>
+          <p>
+            Pour les élèves, la priorité est la préparation du BFEM. Pour les commerçants, les calculateurs
+            répondent aux besoins fréquents de prix, de conversion et de remboursement.
+          </p>
+          <a class="text-link" href="conversion.html">Découvrir le convertisseur →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Comment ça marche</p>
+          <h2>Trois étapes pour obtenir un résultat</h2>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <h3>Choisis un outil</h3>
+            <p>BFEM, TVA, conversion, crédit, QR code ou texte : sélectionne la page adaptée à ton besoin.</p>
+          </div>
+          <div class="step">
+            <h3>Saisis tes informations</h3>
+            <p>Entre une note, un montant, une mesure ou un texte dans les champs prévus.</p>
+          </div>
+          <div class="step">
+            <h3>Consulte le résultat</h3>
+            <p>Le calcul s’affiche directement dans le navigateur, sans étape d’inscription.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap prose">
+        <h2>Pourquoi utiliser Outilsen au Sénégal ?</h2>
+        <p>
+          Outilsen est un site d’outils en ligne conçu pour les usages courants au Sénégal et plus largement
+          en Afrique de l’Ouest francophone. Il rassemble des fonctions souvent dispersées entre plusieurs sites :
+          calcul de moyenne scolaire, calcul de TVA, conversion d’unités, simulation de crédit, génération de QR code
+          et traitement simple du texte.
+        </p>
+
+        <h3>Des calculateurs adaptés aux réalités locales</h3>
+        <p>
+          Les montants sont présentés en Francs CFA (XOF), les contenus sont rédigés en français et les exemples
+          correspondent à des situations fréquentes pour les élèves, les familles et les petites entreprises.
+          Le simulateur BFEM permet notamment d’ajuster les coefficients, car les modalités de calcul peuvent évoluer
+          selon les années et les directives officielles.
+        </p>
+
+        <h3>Une interface légère pour les connexions mobiles</h3>
+        <p>
+          La page d’accueil utilise une mise en page responsive et des styles intégrés afin de réduire les dépendances
+          externes. Elle reste lisible sur les petits écrans et limite les ressources inutiles, ce qui est important
+          pour les utilisateurs mobiles disposant d’une connexion réseau variable.
+        </p>
+
+        <h3>Des calculs locaux, sans compte obligatoire</h3>
+        <p>
+          Les calculs des outils sont exécutés dans le navigateur. Les notes, montants et textes saisis dans les
+          calculateurs ne sont donc pas envoyés à un serveur pour être traités. En revanche, le site peut utiliser
+          des cookies et des publicités pour financer les outils gratuits ; ces points sont détaillés dans la
+          <a href="confidentialite.html">politique de confidentialité</a>.
+        </p>
+      </div>
+    </section>
+
+    <section class="section alt" id="faq">
+      <div class="wrap narrow">
+        <div class="section-head">
+          <p class="eyebrow">FAQ</p>
+          <h2>Questions fréquentes sur Outilsen</h2>
+        </div>
+
+        <details class="faq-item" open>
+          <summary>Les outils d’Outilsen sont-ils gratuits ?</summary>
+          <p>Oui, les calculateurs et ressources présentés sur Outilsen sont gratuits et ne nécessitent pas de création de compte. Le site est notamment financé par la publicité.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Le simulateur de moyenne BFEM est-il officiel ?</summary>
+          <p>Non. Le simulateur BFEM est un outil d’estimation indicative. Les résultats officiels sont publiés par les autorités sénégalaises compétentes.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Les calculs sont-ils envoyés sur un serveur ?</summary>
+          <p>Les calculs des outils sont effectués directement dans votre navigateur. Les formulaires de calcul ne sont pas envoyés à un serveur pour être traités. La navigation peut toutefois utiliser des cookies publicitaires, comme indiqué dans la politique de confidentialité.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Le site fonctionne-t-il sur un téléphone mobile au Sénégal ?</summary>
+          <p>Oui. Les pages sont conçues pour les écrans mobiles et les connexions réseau courantes au Sénégal. Elles utilisent des ressources légères et des mises en page adaptatives.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Puis-je utiliser le calculateur TVA pour une déclaration officielle ?</summary>
+          <p>Le calculateur TVA est un outil de simulation. Pour une déclaration fiscale officielle, vérifiez toujours le taux et les règles applicables auprès de l’administration fiscale ou de votre comptable.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Faut-il télécharger une application ?</summary>
+          <p>Non, aucun téléchargement d’application n’est nécessaire. Les outils s’utilisent directement depuis le navigateur web sur téléphone, tablette ou ordinateur.</p>
+        </details>
+      </div>
+    </section>
   </main>
 
-  <!-- 广告位 首页底部 预留 -->
-  <div class="pub">
-    <span class="text-sm">Publicité</span>
-  </div>
-
-  <footer class="mt-10 pt-6 border-t text-center text-sm text-gray-500">
-    <a href="confidentialite.html" class="underline mx-2">Politique de confidentialité</a>
-    <a href="mentions-legales.html" class="underline mx-2">Mentions légales</a>
-    <p class="mt-2">Tous les calculs sont locaux dans votre navigateur.</p>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <strong>Outilsen</strong>
+        <p>Des outils web gratuits et simples pour les élèves, commerçants et particuliers du Sénégal.</p>
+      </div>
+      <nav aria-label="Outils">
+        <strong>Outils populaires</strong>
+        <a href="bfem-note.html">Simulateur BFEM</a>
+        <a href="tva.html">Calculateur TVA</a>
+        <a href="conversion.html">Convertisseur</a>
+        <a href="qrcode.html">Générateur QR code</a>
+      </nav>
+      <nav aria-label="Informations">
+        <strong>Informations</strong>
+        <a href="bfem-gratuit.html">Fiches BFEM gratuites</a>
+        <a href="confidentialite.html">Politique de confidentialité</a>
+        <a href="mentions-legales.html">Mentions légales</a>
+      </nav>
+    </div>
+    <div class="wrap footer-bottom">© 2026 Outilsen. Les résultats des simulateurs sont indicatifs.</div>
   </footer>
-</div>
+
+  <!-- Emplacement Monetag : insérer uniquement le tag officiel fourni par Monetag. Ne pas laisser de bloc « Publicité » vide, car il peut être interprété comme un contenu incomplet. -->
 </body>
 </html>
